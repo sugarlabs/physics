@@ -150,16 +150,13 @@ class PhysicsGame:
                     self.show_fake_cursor = True
 
             if self.in_focus:
+                # Tools can add and remove bodies while simulation is paused.
+                can_erase = len(self.world.world.bodies) > 2
+                if self.activity.clear_all.get_sensitive() != can_erase:
+                    self.activity.clear_all.set_sensitive(can_erase)
+
                 # Drive motors
                 if self.world.run_physics:
-                    bodies_present = len(self.world.world.bodies)
-                    clear_all_active = self.activity.clear_all.get_sensitive()
-                    if (bodies_present > 2) and clear_all_active is False:
-                        self.activity.clear_all.set_sensitive(True)
-                    elif (bodies_present > 2) is False and \
-                            clear_all_active is True:
-                        self.activity.clear_all.set_sensitive(False)
-
                     poslist = self.full_pos_list
                     clear_trace_active = \
                         self.activity.clear_trace.get_sensitive()
