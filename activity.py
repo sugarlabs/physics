@@ -478,7 +478,6 @@ class PhysicsActivity(Activity):
             pygame.event.post(pygame.event.Event(pygame.USEREVENT,
                                                  action='focus_out'))
         else:
-            self.game.show_fake_cursor = True
             pygame.event.post(pygame.event.Event(pygame.USEREVENT,
                                                  action='focus_in'))
 

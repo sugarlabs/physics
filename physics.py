@@ -28,10 +28,8 @@
 import os
 
 from gi.repository import Gtk
-from gi.repository import Gdk
 
 import pygame
-from pygame.locals import MOUSEBUTTONUP
 
 import Box2D as box2d
 import myelements as elements
@@ -57,7 +55,6 @@ class PhysicsGame:
         self.box2d = box2d
         self.opening_queue = None
         self.running = True
-        self.initialise = True
 
         self.full_pos_list = []
         self.tracked_bodies = 0
@@ -69,12 +66,6 @@ class PhysicsGame:
 
     def set_game_fps(self, fps):
         self.box2d_fps = fps
-
-    def switch_off_fake_pygame_cursor_cb(self, panel, event):
-        self.show_fake_cursor = False
-
-    def switch_on_fake_pygame_cursor_cb(self, panel, event):
-        self.show_fake_cursor = True
 
     def write_file(self, path):
         # Saving to journal
@@ -105,22 +96,6 @@ class PhysicsGame:
                         self.world.additional_vars['tracked_bodies']
 
     def run(self):
-        if self.initialise:
-            self.initialise = False
-
-            # Fake a Sugar cursor for the pyGame canvas area
-            self.show_fake_cursor = True
-            pygame.mouse.set_cursor((8, 8), (0, 0), (0, 0, 0, 0, 0, 0, 0, 0),
-                                    (0, 0, 0, 0, 0, 0, 0, 0))
-            self.cursor_picture = pygame.image.load('standardcursor.png')
-            self.cursor_picture.convert_alpha()
-            self.canvas.connect('enter-notify-event',
-                                self.switch_on_fake_pygame_cursor_cb)
-            self.canvas.connect('leave-notify-event',
-                                self.switch_off_fake_pygame_cursor_cb)
-            self.canvas.add_events(Gdk.EventMask.ENTER_NOTIFY_MASK |
-                                   Gdk.EventMask.LEAVE_NOTIFY_MASK)
-
         self.screen = pygame.display.get_surface()
         self.world = elements.Elements(self.screen.get_size())
         self.world.renderer.set_surface(self.screen)
@@ -144,10 +119,6 @@ class PhysicsGame:
                     pygame.display.set_mode(event.size, pygame.RESIZABLE)
 
                 self.currentTool.handleEvents(event)
-
-                if event.type == MOUSEBUTTONUP:
-                    # if event.button == 1:
-                    self.show_fake_cursor = True
 
             if self.in_focus:
                 # Drive motors
@@ -217,11 +188,6 @@ class PhysicsGame:
 
                 # Draw output from tools
                 self.currentTool.draw()
-
-                # Show Sugar like cursor for UI consistancy
-                if self.show_fake_cursor:
-                    self.screen.blit(self.cursor_picture,
-                                     pygame.mouse.get_pos())
 
                 # Flip Display
                 pygame.display.flip()
