@@ -73,7 +73,7 @@ class PygameCanvas(Gtk.EventBox):
             os.environ['SDL_AUDIODRIVER'] = 'dummy'
             module.init()
 
-        # Restore the default cursor.
+        # Use one native cursor for the canvas and toolbars.
         widget.props.window.set_cursor(None)
 
         # Confine the Pygame surface to the canvas size
