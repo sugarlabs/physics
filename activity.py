@@ -426,8 +426,9 @@ class PhysicsActivity(Activity):
     def clear_trace_alert_cb(self, alert, response):
         self.remove_alert(alert)
         if response is Gtk.ResponseType.OK:
+            # Existing pens keep their indices. Resetting the allocator here
+            # would let the next pen overwrite an existing tracker.
             self.game.full_pos_list = [[] for _ in self.game.full_pos_list]
-            self.game.tracked_bodies = 0
 
     def clear_trace_cb(self, button):
         clear_trace_alert = ConfirmationAlert()
